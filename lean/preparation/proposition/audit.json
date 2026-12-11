@@ -1,0 +1,133 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "Primality excludes moduli zero and one. The prime two remains in the domain.",
+      "clause": "prime-cyclic-domain",
+      "conclusion": "The implication is asserted for each admissible prime and pair of matroids.",
+      "definitions": "The additive group of residues modulo the prime is represented by ZMod p. Both ground sets are subsets of that type.",
+      "dependencies": "Mathlib supplies natural-number primality and the additive group of ZMod p.",
+      "hypotheses": "Nat.Prime restricts the modulus to the prime numbers stipulated on page five.",
+      "nonvacuity": "The prime domain contains three and seven, and finite residue groups admit positive-rank matroids.",
+      "quantifiers": "The prime is universally quantified before the rank, matroids, and all choices of bases.",
+      "scope_and_credit": "The prime-order cyclic domain is explicit in Question 2.8 by Mohsen Aliabadi and Shira Zerbib.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The premise excludes rank zero and admits rank one. Finiteness makes the rank comparison exact.",
+      "clause": "finite-loopless-common-rank",
+      "conclusion": "The common rank fixes the length of both basis enumerations in the matching conclusion.",
+      "definitions": "A matroid over the group has its ground set within the group. Mathlib eRank is the extended natural rank.",
+      "dependencies": "Mathlib supplies Matroid, Finite, Loopless, eRank and the coercion of natural ranks to extended naturals.",
+      "hypotheses": "Both matroids are finite and loopless, and both ranks equal the same strictly positive natural number.",
+      "nonvacuity": "Singleton nonzero grounds carry rank-one loopless matroids and realize the equal-size premises.",
+      "quantifiers": "After the prime is fixed, the common rank and the two ambient matroids are universally quantified.",
+      "scope_and_credit": "Section 1.2 and Remark 5.1 give the finite and loopless setting. Definition 1.3 specifies positive common rank.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A rank-zero dual has no subset of size minus one, represented by the unsatisfiable cardinality-plus-one equality.",
+      "clause": "sparse-paving-target",
+      "conclusion": "The two paving requirements are both antecedents of the matching implication.",
+      "definitions": "Paving requires independence of ground subsets of size one less than rank. Sparse paving requires paving of the matroid and its dual.",
+      "dependencies": "Mathlib supplies ground sets, extended cardinality, rank, independence and duality on the same ground set.",
+      "hypotheses": "The sparse-paving hypothesis applies to the target matroid, with the source subject to the other premises.",
+      "nonvacuity": "Finite uniform matroids and their duals satisfy the paving predicates, including the rank-one singleton example.",
+      "quantifiers": "Paving ranges over every ground subset, once for the target and again for its dual.",
+      "scope_and_credit": "The characterization by paving of the target and its dual occurs in Section 1.2 and the opening of Section 2.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A length-one progression is allowed. The paper imposes no injectivity on the indexing of the set of terms.",
+      "clause": "progression-definition",
+      "conclusion": "Equality with the range characterizes the set required by the two alternatives wherever they call for a progression.",
+      "definitions": "The finite range enumerates the progression by repeated addition in the residue group.",
+      "dependencies": "The definition uses finite indices, natural scalar multiplication on the additive group, and function range.",
+      "hypotheses": "The length is strictly positive and both progression parameters belong to the ambient group.",
+      "nonvacuity": "A singleton is obtained at length one, and consecutive residues one through four form a progression modulo seven.",
+      "quantifiers": "The initial term, difference and positive length are existential. The range includes each index below that length.",
+      "scope_and_credit": "Aliabadi and Zerbib state the progression definition on pages four and eleven.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "A singleton cannot qualify because removal leaves an empty set. Two-element sets can qualify.",
+      "clause": "semi-progression-definition",
+      "conclusion": "A semi-progression is allowed as the source ground set shape in the equal-cardinality alternative.",
+      "definitions": "Set difference by a singleton removes exactly the chosen member before testing for a progression.",
+      "dependencies": "This clause depends on membership, singleton and set difference, and the preceding progression definition.",
+      "hypotheses": "The removed element lies in the original set and the remaining progression has positive length.",
+      "nonvacuity": "A two-element set qualifies on deleting one member and taking the remaining singleton as a progression.",
+      "quantifiers": "There exists a member of the original set whose deletion leaves a progression in the same group.",
+      "scope_and_credit": "Sections 2 and 3.5 give the deletion definition used in Question 2.8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "Positive rank ensures nonempty grounds. Using addition avoids truncated natural subtraction.",
+      "clause": "one-element-cardinality-gap",
+      "conclusion": "This conjunction satisfies the size and shape premise of the matching implication.",
+      "definitions": "Natural set cardinalities count distinct ground elements. Adding one to the source size expresses the printed subtraction from the target size.",
+      "dependencies": "Mathlib ncard gives finite set size and the source shape uses the locally defined progression predicate.",
+      "hypotheses": "The first alternative conjoins a one-element size gap with a progression on the source ground set.",
+      "nonvacuity": "Modulo three, the rank-one uniform matroids on the singleton one and on both nonzero residues meet these premises.",
+      "quantifiers": "For each matroid pair, the first disjunct is evaluated on the source and target ground sets.",
+      "scope_and_credit": "The one-element size gap and its source progression condition are the first printed alternative of Question 2.8.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The shapes may overlap, since the question uses inclusive disjunction under a shared size condition.",
+      "clause": "equal-cardinality",
+      "conclusion": "Either permitted source shape together with equal size satisfies the second alternative of the matching question.",
+      "definitions": "Equality of ncard compares ground-set sizes. The two shape predicates apply to the source ground set.",
+      "dependencies": "The Lean parentheses place both shape predicates under the equal-cardinality conjunction.",
+      "hypotheses": "The equal-size requirement applies to each of the two permitted shapes.",
+      "nonvacuity": "The supplied modulus-seven example uses equal four-element grounds, with the source ground a progression.",
+      "quantifiers": "The second disjunct is evaluated for each pair, with an internal disjunction of source ground-set shapes.",
+      "scope_and_credit": "Question 2.8 lists the equal-size progression and semi-progression cases together as its second alternative.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The source ground may contain zero. The stated zero restriction is on the target ground set.",
+      "clause": "zero-exclusion",
+      "conclusion": "Each target basis element is in that ground set and is therefore nonzero.",
+      "definitions": "The neutral element of the additive residue group is the numeral zero of ZMod p. N.E is the target ground set.",
+      "dependencies": "This clause uses the zero of ZMod p and membership in the Mathlib matroid ground set.",
+      "hypotheses": "The hypothesis excludes zero from the entire target ground set.",
+      "nonvacuity": "The rank-one matroid on a nonzero singleton witnesses compatibility with positive rank.",
+      "quantifiers": "The zero-exclusion condition is imposed on each admissible pair before quantifying over source bases.",
+      "scope_and_credit": "Question 2.8 places the zero restriction on the target in its final sentence.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The zero-based finite indices in Lean correspond by a shift to the indices from one through n.",
+      "clause": "ordered-basis-quantifiers",
+      "conclusion": "The target witness must have distinct entries and its full range must be a target basis.",
+      "definitions": "Injectivity gives distinct entries, and the range being a basis makes each function an ordered basis enumeration.",
+      "dependencies": "Mathlib supplies Fin, Function.Injective, Set.range and Matroid.IsBase for both enumerations.",
+      "hypotheses": "The source function is restricted to injective functions with a source basis as range.",
+      "nonvacuity": "Every basis of common finite rank n can be enumerated by Fin n, including rank-one bases.",
+      "quantifiers": "The source enumeration is universal and the target enumeration is existential inside its scope.",
+      "scope_and_credit": "The source-to-target order follows Definition 1.3 on page two and Question 2.8 on page five.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The universal test includes both printed endpoints. In rank one it tests the unique pair of entries.",
+      "clause": "coordinatewise-sum",
+      "conclusion": "For every index, the paired sum belongs to the complement of the source ground set.",
+      "definitions": "The sum is addition at the same index in the residue group. M.E is the full source ground set.",
+      "dependencies": "The Lean expression uses addition in ZMod p, the common finite index, and ground-set membership.",
+      "hypotheses": "The test follows the common-rank, target, shape and zero premises and both basis requirements.",
+      "nonvacuity": "Modulo three, the nonzero ground singleton one for both matroids makes the only sum two and outside the source ground.",
+      "quantifiers": "The same existential target basis satisfies the avoidance condition at every source index.",
+      "scope_and_credit": "Definition 1.3 supplies the exclusion. The target expresses the affirmative answer to Question 2.8.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "dc4057ee34a5f3e0a9bdc377bae51eb62808b08688dc28b2797e6f4bc00a50c0",
+  "repository": "lean4human/L4H-20261211-011744-9249-AliabadiZerbibPrimeCyclicMatroidMatching",
+  "reviewer_operation": "site-review-qqP6AkAB2gNqXzOJ2AZAHmGWT2a4HiPVRXVKugb18n8",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "I compared Question 2.8 on page five of arXiv version three with the frozen manuscript and Lean target, using Section 1.2, Definition 1.3, the progression definitions on pages four and eleven, and the loopless convention in Remark 5.1. The clauses account for the prime modulus, finite loopless matroids of common positive rank, paving of the target and its dual, both size and shape alternatives and their definitions, target zero exclusion, and ordered basis matching in the source-to-target direction with all paired sums outside the source ground set. The target states the affirmative answer to the whole question.",
+  "source_digest": "eaef00270af96417ffa2889b888bef60255fc47340e3b6de4e8602e9694fee2a",
+  "target_id": "proposition"
+}

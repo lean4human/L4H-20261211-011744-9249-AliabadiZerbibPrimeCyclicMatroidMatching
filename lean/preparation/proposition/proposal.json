@@ -1,0 +1,130 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $p$ be any prime and let $M$ and $N$ be finite loopless matroids whose ground sets are subsets of the additive group $\\mathbb{Z}/p\\mathbb{Z}$.",
+      "id": "prime-cyclic-domain",
+      "lean_fragment": "  ∀ p : ℕ, Nat.Prime p →\n    let isProgression : Set (ZMod p) → Prop := fun A =>",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $p$ be any prime and let $M$ and $N$ be finite loopless matroids whose ground sets are subsets of the additive group $\\mathbb{Z}/p\\mathbb{Z}$. Suppose that both have rank $n>0$, that $N$ is sparse paving, and that $0\\notin E(N)$. Assume one of the following:",
+      "id": "finite-loopless-common-rank",
+      "lean_fragment": "      ∀ X ⊆ K.E, X.encard + 1 = K.eRank → K.Indep X\n    ∀ (n : ℕ) (M N : Matroid (ZMod p)),\n      0 < n → M.Finite → N.Finite → M.Loopless → N.Loopless →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Write $E(K)$ for the ground set of a matroid $K$. A matroid of rank $r$ is paving if every ground-set subset of size $r-1$ is independent. It is sparse paving if it and its dual are both paving. The bases of the dual are the ground-set complements of the original bases.",
+      "id": "sparse-paving-target",
+      "lean_fragment": "      ∃ x ∈ A, isProgression (A \\ {x})\n    let isPaving : Matroid (ZMod p) → Prop := fun K =>\n      ∀ X ⊆ K.E, X.encard + 1 = K.eRank → K.Indep X\n    ∀ (n : ℕ) (M N : Matroid (ZMod p)),\n      0 < n → M.Finite → N.Finite → M.Loopless → N.Loopless →\n      M.eRank = n → N.eRank = n →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A progression is a set of the form $\\{a+jd:0\\le j<k\\}$, where $a,d\\in\\mathbb{Z}/p\\mathbb{Z}$, $j$ ranges over integers, and $k$ is a positive integer.",
+      "id": "progression-definition",
+      "lean_fragment": "    let isProgression : Set (ZMod p) → Prop := fun A =>\n      ∃ (a d : ZMod p) (k : ℕ), 0 < k ∧\n        A = Set.range (fun i : Fin k => a + i.val • d)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "A set $A$ is a semi-progression if $A\\setminus\\{x\\}$ is a progression for some $x\\in A$.",
+      "id": "semi-progression-definition",
+      "lean_fragment": "    let isSemiProgression : Set (ZMod p) → Prop := fun A =>\n      ∃ x ∈ A, isProgression (A \\ {x})",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "1. $|E(M)|+1=|E(N)|$ and $E(M)$ is a progression.",
+      "id": "one-element-cardinality-gap",
+      "lean_fragment": "      (isPaving N ∧ isPaving N✶) →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "2. $|E(M)|=|E(N)|$ and $E(M)$ is a progression or a semi-progression.",
+      "id": "equal-cardinality",
+      "lean_fragment": "      (isPaving N ∧ isPaving N✶) →\n      ((M.E.ncard + 1 = N.E.ncard ∧ isProgression M.E) ∨",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "$0\\notin E(N)$.",
+      "id": "zero-exclusion",
+      "lean_fragment": "        (M.E.ncard = N.E.ncard ∧ (isProgression M.E ∨ isSemiProgression M.E))) →\n      (0 : ZMod p) ∉ N.E →",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "for every ordered basis $(a_1,\\ldots,a_n)$ of $M$, must there be an ordered basis $(b_1,\\ldots,b_n)$ of $N$",
+      "id": "ordered-basis-quantifiers",
+      "lean_fragment": "      (0 : ZMod p) ∉ N.E →\n      ∀ a : Fin n → ZMod p, Function.Injective a → M.IsBase (Set.range a) →\n        ∃ b : Fin n → ZMod p, Function.Injective b ∧",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "such that $a_i+b_i\\notin E(M)$ for every $1\\le i\\le n$?",
+      "id": "coordinatewise-sum",
+      "lean_fragment": "      ∀ a : Fin n → ZMod p, Function.Injective a → M.IsBase (Set.range a) →\n        ∃ b : Fin n → ZMod p, Function.Injective b ∧",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-db018db4df9102e7c3bb440f1eecd6388d3a2775",
+  "reading": {
+    "en": {
+      "contribution": "The Lean proposition states the affirmative answer for finite loopless matroids of the same positive rank. It requires the target to be sparse paving and to omit zero. For every ordered source basis, it asks for a target basis whose paired sums all lie outside the source ground set.",
+      "credit": "Mohsen Aliabadi and Shira Zerbib posed Question 2.8 on page five of version three of Matchings in matroids over abelian groups. Their definitions of matroid matching and the two progression notions determine the statement.",
+      "motivation": "Aliabadi and Zerbib ask which ordered matroid bases can be matched in two additive configurations left by their corollaries for cyclic groups of prime order. The first has one more target ground element and a source progression. The second has equal ground sizes and a source progression or semi-progression.",
+      "statement": "Let $p$ be any prime and let $M$ and $N$ be finite loopless matroids whose ground sets are subsets of the additive group $\\mathbb{Z}/p\\mathbb{Z}$. Suppose that both have rank $n>0$, that $N$ is sparse paving, and that $0\\notin E(N)$. Assume one of the following:\n\n1. $|E(M)|+1=|E(N)|$ and $E(M)$ is a progression.\n2. $|E(M)|=|E(N)|$ and $E(M)$ is a progression or a semi-progression.\n\nMust $M$ be matched to $N$? That is, for every ordered basis $(a_1,\\ldots,a_n)$ of $M$, must there be an ordered basis $(b_1,\\ldots,b_n)$ of $N$ such that $a_i+b_i\\notin E(M)$ for every $1\\le i\\le n$?",
+      "title": "Matching matroids over a cyclic group of prime order (Aliabadi–Zerbib, Question 2.8)"
+    },
+    "zh": {
+      "contribution": "Lean 陈述固定原问的肯定方向。两个拟阵均有限、无自环且具有相同的正秩，目标拟阵稀疏铺砌且基集不含零。每一组有序源基都须存在一组有序目标基，使逐项相加的结果均落在整个源基集之外。",
+      "credit": "Mohsen Aliabadi 和 Shira Zerbib 在《阿贝尔群上拟阵的匹配》第三版第五页提出问题 2.8。命题采用原文的拟阵匹配、等差数列取值集合和半等差集合定义。",
+      "motivation": "Mohsen Aliabadi 和 Shira Zerbib 在素数阶循环群上追问此前推论留下的两种情形。第一种要求目标基集比源基集多一个元素，且源基集是等差数列的取值集合。第二种要求两基集等大，且源基集是等差数列的取值集合或半等差集合。",
+      "statement": "任取素数 $p$。设 $M$、$N$ 是有限无自环拟阵，基集均为加法群 $\\mathbb{Z}/p\\mathbb{Z}$ 的子集。设二者的秩同为 $n>0$，$N$ 是稀疏铺砌拟阵，且 $0\\notin E(N)$。假设以下两种情形之一成立：\n\n1. $|E(M)|+1=|E(N)|$，且 $E(M)$ 是等差数列的取值集合。\n2. $|E(M)|=|E(N)|$，且 $E(M)$ 是等差数列的取值集合或半等差集合。\n\n此时 $M$ 是否必可匹配到 $N$？也就是说，对 $M$ 的每一个有序基 $(a_1,\\ldots,a_n)$，是否都存在 $N$ 的一个有序基 $(b_1,\\ldots,b_n)$，使得对每个 $1\\le i\\le n$ 都有 $a_i+b_i\\notin E(M)$？",
+      "title": "素数阶循环群上的拟阵匹配（Aliabadi–Zerbib，问题 2.8）"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-011744-9249-AliabadiZerbibPrimeCyclicMatroidMatching",
+  "review_scope": {
+    "boundary_cases": "Rank one and the prime two are permitted. A rank-zero dual has a vacuous paving condition. A progression may have length one and a semi-progression must leave a progression of positive length.",
+    "correspondence": {
+      "conclusion": "Every ordered source basis must have an ordered target basis whose coordinatewise sums lie outside the entire source ground set.",
+      "correspondence": "Each continuous manuscript excerpt is paired with a continuous Lean fragment. The order of the basis quantifiers and the nested size and shape disjunctions preserve the original direction and scope.",
+      "definitions": "Section 1.2 defines sparse paving through paving of the matroid and its dual. Definition 1.3 defines matching. Sections 2 and 3.5 define positive-length progressions and semi-progressions by deletion of a member.",
+      "hypotheses": "Both matroids are finite and loopless, have common positive rank, and live in the prime residue group. The sparse paving target omits zero. The source ground meets the shape condition for its size alternative.",
+      "reviewer": "site-review-qqP6AkAB2gNqXzOJ2AZAHmGWT2a4HiPVRXVKugb18n8",
+      "scope": "The proposition is the full affirmative assertion of Question 2.8, including its two alternatives. Its source is the original paper by Aliabadi and Zerbib. The torsion-free question is separately numbered 2.7.",
+      "source_statement": "The independently numbered Question 2.8 on page five asks whether matching holds over the additive residues modulo any prime in either of the stated size and shape alternatives."
+    },
+    "dependencies": "The target imports Mathlib for natural primality, residue addition, finite sets, duality and bases. The predicates for progressions, semi-progressions and paving are defined directly in the target.",
+    "domains": "The modulus ranges over prime naturals. The ambient group consists of additive residues modulo that prime. Finite ground subsets define the matroids, and their common positive rank indexes both ordered bases.",
+    "nonvacuity": "Modulo three, the rank-one uniform matroid on the singleton one satisfies the equal-size premises with itself. The rank-one uniform matroid on both nonzero residues supplies a target for the first alternative.",
+    "preparer": "site-publication-db018db4df9102e7c3bb440f1eecd6388d3a2775",
+    "reviewer": "site-review-qqP6AkAB2gNqXzOJ2AZAHmGWT2a4HiPVRXVKugb18n8",
+    "source_sha256": "eaef00270af96417ffa2889b888bef60255fc47340e3b6de4e8602e9694fee2a",
+    "target_digest": "45d3343a93167f947f0e0ab6ee8294222fe8c75c03262817b31f162ca5f6fbfe"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Mohsen Aliabadi",
+      "Shira Zerbib"
+    ],
+    "locator": "ArXiv version 3, Section 2, Question 2.8 on page 5. The conventions and matching definition are in Section 1.2 on page 2. Progression and semi-progression are defined in Section 2 on page 4 and Section 3.5 on page 11.",
+    "path": "README.md",
+    "prior_credit": "Mohsen Aliabadi and Shira Zerbib posed Question 2.8. The finite counterexample adapts the construction in the TrureTuring treatment of their Question 2.7.",
+    "revision": "db018db4df9102e7c3bb440f1eecd6388d3a2775",
+    "sha256": "eaef00270af96417ffa2889b888bef60255fc47340e3b6de4e8602e9694fee2a"
+  },
+  "source_digest": "eaef00270af96417ffa2889b888bef60255fc47340e3b6de4e8602e9694fee2a",
+  "sources": {
+    "README.md": {
+      "sha256": "eaef00270af96417ffa2889b888bef60255fc47340e3b6de4e8602e9694fee2a"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  ∀ p : ℕ, Nat.Prime p →\n    let isProgression : Set (ZMod p) → Prop := fun A =>\n      ∃ (a d : ZMod p) (k : ℕ), 0 < k ∧\n        A = Set.range (fun i : Fin k => a + i.val • d)\n    let isSemiProgression : Set (ZMod p) → Prop := fun A =>\n      ∃ x ∈ A, isProgression (A \\ {x})\n    let isPaving : Matroid (ZMod p) → Prop := fun K =>\n      ∀ X ⊆ K.E, X.encard + 1 = K.eRank → K.Indep X\n    ∀ (n : ℕ) (M N : Matroid (ZMod p)),\n      0 < n → M.Finite → N.Finite → M.Loopless → N.Loopless →\n      M.eRank = n → N.eRank = n →\n      (isPaving N ∧ isPaving N✶) →\n      ((M.E.ncard + 1 = N.E.ncard ∧ isProgression M.E) ∨\n        (M.E.ncard = N.E.ncard ∧ (isProgression M.E ∨ isSemiProgression M.E))) →\n      (0 : ZMod p) ∉ N.E →\n      ∀ a : Fin n → ZMod p, Function.Injective a → M.IsBase (Set.range a) →\n        ∃ b : Fin n → ZMod p, Function.Injective b ∧\n          N.IsBase (Set.range b) ∧ ∀ i, a i + b i ∉ M.E\n",
+    "state": "preparing",
+    "target_digest": "45d3343a93167f947f0e0ab6ee8294222fe8c75c03262817b31f162ca5f6fbfe"
+  },
+  "target_id": "proposition"
+}
