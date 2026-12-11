@@ -9,5 +9,34 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-011744-9249-AliabadiZerbibPrimeCyclicMatroidMatching",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $p$ be any prime and let $M$ and $N$ be finite loopless matroids whose ground sets are subsets of the additive group $\\mathbb{Z}/p\\mathbb{Z}$. Suppose that both have rank $n>0$, that $N$ is sparse paving, and that $0\\notin E(N)$. Assume one of the following:\n\n1. $|E(M)|+1=|E(N)|$ and $E(M)$ is a progression.\n2. $|E(M)|=|E(N)|$ and $E(M)$ is a progression or a semi-progression.\n\nMust $M$ be matched to $N$? That is, for every ordered basis $(a_1,\\ldots,a_n)$ of $M$, must there be an ordered basis $(b_1,\\ldots,b_n)$ of $N$ such that $a_i+b_i\\notin E(M)$ for every $1\\le i\\le n$?",
+          "title": "Matching matroids over a cyclic group of prime order (Aliabadi–Zerbib, Question 2.8)",
+          "value": "These two ground-set configurations specify the cases left by the authors’ preceding corollary for prime-order cyclic groups after imposing the one-element or equal-size condition."
+        },
+        "zh": {
+          "statement": "任取素数 $p$。设 $M$、$N$ 是有限无自环拟阵，基集均为加法群 $\\mathbb{Z}/p\\mathbb{Z}$ 的子集。设二者的秩同为 $n>0$，$N$ 是稀疏铺砌拟阵，且 $0\\notin E(N)$。假设以下两种情形之一成立：\n\n1. $|E(M)|+1=|E(N)|$，且 $E(M)$ 是等差数列的取值集合。\n2. $|E(M)|=|E(N)|$，且 $E(M)$ 是等差数列的取值集合或半等差集合。\n\n此时 $M$ 是否必可匹配到 $N$？也就是说，对 $M$ 的每一个有序基 $(a_1,\\ldots,a_n)$，是否都存在 $N$ 的一个有序基 $(b_1,\\ldots,b_n)$，使得对每个 $1\\le i\\le n$ 都有 $a_i+b_i\\notin E(M)$？",
+          "title": "素数阶循环群上的拟阵匹配（Aliabadi–Zerbib，问题 2.8）",
+          "value": "这两种基集情形承接作者此前的推论，精确指出素数阶循环群中两基集相差一个元素或等大时，该推论尚未涵盖的情形。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Mohsen Aliabadi",
+          "Shira Zerbib"
+        ],
+        "locator": "ArXiv version 3, Section 2, Question 2.8 on page 5. The conventions and matching definition are in Section 1.2 on page 2. Progression and semi-progression are defined in Section 2 on page 4 and Section 3.5 on page 11.",
+        "path": "README.md",
+        "prior_credit": "Mohsen Aliabadi and Shira Zerbib posed Question 2.8. The finite counterexample adapts the construction in the TrureTuring treatment of their Question 2.7.",
+        "revision": "db018db4df9102e7c3bb440f1eecd6388d3a2775",
+        "sha256": "eaef00270af96417ffa2889b888bef60255fc47340e3b6de4e8602e9694fee2a"
+      },
+      "state": "preparing",
+      "target_digest": "45d3343a93167f947f0e0ab6ee8294222fe8c75c03262817b31f162ca5f6fbfe"
+    }
+  }
 }
