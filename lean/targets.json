@@ -24,6 +24,30 @@
           "value": "这两种基集情形承接作者此前的推论，精确指出素数阶循环群中两基集相差一个元素或等大时，该推论尚未涵盖的情形。"
         }
       },
+      "review": {
+        "boundary_cases": "Rank one and the prime two are permitted. A rank-zero dual has a vacuous paving condition. A progression may have length one and a semi-progression must leave a progression of positive length.",
+        "correspondence": {
+          "conclusion": "Every ordered source basis must have an ordered target basis whose coordinatewise sums lie outside the entire source ground set.",
+          "correspondence": "Each continuous manuscript excerpt is paired with a continuous Lean fragment. The order of the basis quantifiers and the nested size and shape disjunctions preserve the original direction and scope.",
+          "definitions": "Section 1.2 defines sparse paving through paving of the matroid and its dual. Definition 1.3 defines matching. Sections 2 and 3.5 define positive-length progressions and semi-progressions by deletion of a member.",
+          "hypotheses": "Both matroids are finite and loopless, have common positive rank, and live in the prime residue group. The sparse paving target omits zero. The source ground meets the shape condition for its size alternative.",
+          "reviewer": "site-review-qqP6AkAB2gNqXzOJ2AZAHmGWT2a4HiPVRXVKugb18n8",
+          "scope": "The proposition is the full affirmative assertion of Question 2.8, including its two alternatives. Its source is the original paper by Aliabadi and Zerbib. The torsion-free question is separately numbered 2.7.",
+          "source_statement": "The independently numbered Question 2.8 on page five asks whether matching holds over the additive residues modulo any prime in either of the stated size and shape alternatives."
+        },
+        "dependencies": "The target imports Mathlib for natural primality, residue addition, finite sets, duality and bases. The predicates for progressions, semi-progressions and paving are defined directly in the target.",
+        "domains": "The modulus ranges over prime naturals. The ambient group consists of additive residues modulo that prime. Finite ground subsets define the matroids, and their common positive rank indexes both ordered bases.",
+        "evidence": {
+          "audit_sha256": "595aa8c701561e4087875f97b5507f978f57d80ae196f3c8357137aa6183dc07",
+          "owner_pull_request": 1,
+          "proposal_sha256": "dc4057ee34a5f3e0a9bdc377bae51eb62808b08688dc28b2797e6f4bc00a50c0"
+        },
+        "nonvacuity": "Modulo three, the rank-one uniform matroid on the singleton one satisfies the equal-size premises with itself. The rank-one uniform matroid on both nonzero residues supplies a target for the first alternative.",
+        "preparer": "site-publication-db018db4df9102e7c3bb440f1eecd6388d3a2775",
+        "reviewer": "site-review-qqP6AkAB2gNqXzOJ2AZAHmGWT2a4HiPVRXVKugb18n8",
+        "source_sha256": "eaef00270af96417ffa2889b888bef60255fc47340e3b6de4e8602e9694fee2a",
+        "target_digest": "45d3343a93167f947f0e0ab6ee8294222fe8c75c03262817b31f162ca5f6fbfe"
+      },
       "source": {
         "authors": [
           "Mohsen Aliabadi",
@@ -35,7 +59,7 @@
         "revision": "db018db4df9102e7c3bb440f1eecd6388d3a2775",
         "sha256": "eaef00270af96417ffa2889b888bef60255fc47340e3b6de4e8602e9694fee2a"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "45d3343a93167f947f0e0ab6ee8294222fe8c75c03262817b31f162ca5f6fbfe"
     }
   }
